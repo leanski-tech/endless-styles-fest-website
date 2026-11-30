@@ -1,0 +1,218 @@
+/* Endless Styles Festival: flash layer. Loaded after the main stylesheet.
+   Brand only: cream #f0ead6, navy #0d1b3e, amber #c8850a, gold #f5a500, dark #070e22. */
+
+::selection{background:var(--gold);color:var(--navy)}
+html{scroll-behavior:smooth}
+
+/* ---------- Nav ---------- */
+nav{border-bottom:1px solid rgba(200,133,10,.28)}
+nav.scrolled{box-shadow:0 6px 34px rgba(13,27,62,.20)}
+.nav-logo img{height:23px}
+@media(min-width:901px){
+  .nav-link{font-size:.6rem;letter-spacing:.13em}
+  .nav-logo img{height:25px}
+}
+
+/* ---------- Buttons: gold, lift, shine ---------- */
+.btn-primary,.cta-btn{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--amber) 100%)!important;
+  color:var(--navy)!important;
+  box-shadow:0 10px 26px rgba(200,133,10,.35);
+  position:relative;overflow:hidden;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+}
+.btn-primary:hover,.cta-btn:hover{
+  background:linear-gradient(135deg,#ffb71e 0%,var(--gold) 100%)!important;
+  color:var(--navy)!important;
+  transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(200,133,10,.45);
+}
+.btn-primary:after,.cta-btn:after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);transition:left .6s ease;pointer-events:none;
+}
+.btn-primary:hover:after,.cta-btn:hover:after{left:130%}
+.btn-ghost{transition:all .25s var(--ease)}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,27,62,.22)}
+
+/* ---------- Hero: full first screen, nothing clipped ---------- */
+.hero-left{overflow:hidden}
+.hero-right{min-height:560px}
+.hero-logo-img{filter:drop-shadow(0 10px 24px rgba(13,27,62,.18))}
+.hero-date-block{box-shadow:0 16px 40px rgba(13,27,62,.30),0 0 0 1px rgba(245,165,0,.25),0 0 42px rgba(245,165,0,.14)}
+.hero-badge{box-shadow:0 16px 40px rgba(7,14,34,.35),0 0 34px rgba(245,165,0,.35);z-index:3}
+.pill{box-shadow:0 8px 22px rgba(7,14,34,.30)}
+@media(max-height:840px) and (min-width:901px){
+  .hero-left{padding:2.4rem 4.5rem}
+  .hero-logo-img{max-width:330px;margin-bottom:1.5rem}
+  .hero-tag{margin-bottom:1.6rem}
+  .hero-date-block{margin-bottom:1.4rem}
+}
+@media(max-width:900px){
+  .hero{display:block;position:relative;min-height:100svh}
+  .hero-right{position:absolute;inset:0;height:auto;min-height:0;z-index:0}
+  .hero-photo{position:absolute;inset:0;height:100%}
+  .hero-left{
+    position:relative;z-index:2;min-height:100svh;justify-content:flex-end;
+    padding:2.4rem 1.6rem 2.6rem;
+    background:linear-gradient(180deg,rgba(240,234,214,.86) 0%,rgba(240,234,214,.74) 46%,rgba(240,234,214,.95) 100%);
+  }
+  .hero-pills{top:1.1rem;right:1.1rem;transform:none}
+  .hero-badge{bottom:1.1rem;right:1.1rem}
+}
+
+/* ---------- Countdown + stats glow ---------- */
+.countdown{background:linear-gradient(180deg,var(--cream),#eae0c4);border-top:3px solid var(--gold)}
+.cd-n{text-shadow:0 2px 0 rgba(200,133,10,.18)}
+.stat-n,.istat-n{text-shadow:0 0 34px rgba(245,165,0,.28)}
+
+/* ---------- Section headings ---------- */
+.sec-h.lt{text-shadow:0 0 38px rgba(245,165,0,.20)}
+
+/* ---------- Gallery: framed stage, blurred backdrop, arrows always on ---------- */
+.gallery-stage{
+  height:min(86vh,920px);
+  border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);
+  box-shadow:0 34px 90px rgba(0,0,0,.55);
+}
+.gallery-slide{background:#000}
+.gallery-slide::after{
+  content:"";position:absolute;inset:-46px;z-index:0;
+  background-image:inherit;background-size:cover;background-position:center;
+  filter:blur(34px) brightness(.48) saturate(1.15);
+}
+.gallery-slide img{position:relative;z-index:1}
+.gal-arrow{display:flex;border-radius:999px;border:1px solid rgba(245,165,0,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.gallery-credit{color:rgba(240,234,214,.55)}
+
+/* Thumbnail wall: every photo in one place, under the stage */
+.esf-thumbs{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:.55rem;
+  max-width:1240px;margin:0 auto;padding:1.4rem 2rem .4rem;
+}
+.esf-thumbs button{
+  padding:0;border:1px solid rgba(240,234,214,.18);border-radius:10px;overflow:hidden;
+  background:#0a1230;cursor:pointer;aspect-ratio:4/3;line-height:0;
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+}
+.esf-thumbs button:hover,.esf-thumbs button:focus-visible{
+  transform:translateY(-3px);border-color:var(--gold);
+  box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 22px rgba(245,165,0,.30);outline:none;
+}
+.esf-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.esf-thumbs{grid-template-columns:repeat(4,1fr);padding:1.1rem 1rem .2rem}}
+@media(max-width:520px){.esf-thumbs{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Lightbox ---------- */
+.esf-lb{
+  position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:1rem;
+  background:rgba(7,14,34,.97);padding:4.5rem 1rem 1.4rem;
+}
+.esf-lb.open{display:flex}
+.esf-lb img{
+  max-width:min(92vw,1200px);max-height:74vh;object-fit:contain;display:block;
+  border:2px solid rgba(245,165,0,.6);border-radius:8px;
+  box-shadow:0 40px 110px rgba(0,0,0,.65),0 0 60px rgba(245,165,0,.14);
+}
+.esf-lb-cap{
+  font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-align:center;
+}
+.esf-lb-count{font-size:.72rem;letter-spacing:.22em;color:var(--gold);text-align:center}
+.esf-lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:54px;height:54px;border-radius:999px;cursor:pointer;
+  background:rgba(7,14,34,.75);border:1px solid rgba(245,165,0,.6);color:var(--cream);
+  font-size:1.35rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.esf-lb-btn:hover{background:var(--amber);color:var(--navy)}
+.esf-lb-prev{left:1.1rem}.esf-lb-next{right:1.1rem}
+.esf-lb-close{
+  position:absolute;top:1rem;right:1.1rem;transform:none;top:1rem;
+  width:48px;height:48px;font-size:1.15rem;
+}
+.esf-lb-dots{display:flex;gap:.38rem;flex-wrap:wrap;justify-content:center;max-width:92vw}
+.esf-lb-dots button{
+  width:7px;height:7px;border-radius:99px;border:none;padding:0;cursor:pointer;
+  background:rgba(240,234,214,.30);transition:all .2s;
+}
+.esf-lb-dots button.on{background:var(--gold);width:22px}
+@media(max-width:600px){
+  .esf-lb img{max-height:66vh}
+  .esf-lb-btn{width:46px;height:46px}
+  .esf-lb-prev{left:.5rem}.esf-lb-next{right:.5rem}
+}
+
+/* ---------- Video: cinematic frame ---------- */
+.video-frame-wrap{
+  max-width:1120px;margin:0 auto;border-radius:16px;overflow:hidden;
+  box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 0 1px rgba(245,165,0,.40),0 0 70px rgba(245,165,0,.12);
+}
+
+/* ---------- Sponsor tiers ---------- */
+.tier{transition:transform .35s var(--ease),box-shadow .35s,border-color .3s}
+.tier:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(13,27,62,.16)}
+.tier.featured{box-shadow:0 20px 48px rgba(13,27,62,.30),0 0 0 1px rgba(245,165,0,.45),0 0 46px rgba(245,165,0,.16)}
+.tier.featured:hover{box-shadow:0 28px 60px rgba(13,27,62,.34),0 0 0 1px rgba(245,165,0,.6),0 0 64px rgba(245,165,0,.26)}
+.tier-badge{box-shadow:0 6px 18px rgba(200,133,10,.4)}
+
+/* ---------- Day cards ---------- */
+.day-card{transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.day-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(7,14,34,.35)}
+
+/* ---------- Partner logos: full color, big, proud ---------- */
+.logos-grid{gap:2.4rem 2.6rem}
+.logo-cell{
+  opacity:1;filter:none;
+  background:rgba(255,255,255,.62);border:1px solid rgba(13,27,62,.09);border-radius:14px;
+  padding:1.15rem 1.6rem;box-shadow:0 8px 26px rgba(13,27,62,.08);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.logo-cell:hover{opacity:1;filter:none;animation-play-state:paused;transform:translateY(-4px);box-shadow:0 16px 38px rgba(13,27,62,.15)}
+.logo-cell img{height:96px;max-width:230px;transition:transform .3s var(--ease)}
+.logo-cell:hover img{transform:scale(1.05)}
+.logo-cell img[alt="Black Palette"],
+.logo-cell img[alt="Secret Spot Honolulu"],
+.logo-cell img[alt="Hawaiian Aroma Caffé"]{height:150px;max-width:320px}
+.logo-inv{
+  background:linear-gradient(160deg,#132a5e,#070e22);
+  border:1px solid rgba(245,165,0,.45);border-radius:10px;
+  box-shadow:0 10px 28px rgba(13,27,62,.30),0 0 26px rgba(245,165,0,.14);
+}
+@media(max-width:600px){
+  .logo-cell img{height:76px;max-width:180px}
+  .logo-cell img[alt="Black Palette"],
+  .logo-cell img[alt="Secret Spot Honolulu"],
+  .logo-cell img[alt="Hawaiian Aroma Caffé"]{height:110px;max-width:240px}
+}
+
+/* ---------- Photos: team, about, impact ---------- */
+.team-photo{box-shadow:0 0 0 3px var(--gold),0 18px 44px rgba(13,27,62,.30);border-radius:6px}
+.about-photo{box-shadow:0 24px 60px rgba(13,27,62,.28);border-radius:8px}
+.impact-banner{height:480px}
+@media(max-width:900px){.impact-banner{height:340px}}
+
+/* ---------- Footer logos: visible and proud ---------- */
+.footer-logo{opacity:.92;height:24px}
+.footer-mark img{opacity:.5;height:130px}
+
+/* ---------- Scroll pop (JS adds .esf-pop, observer adds .in) ---------- */
+.esf-pop{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.esf-pop.in{opacity:1;transform:none}
+
+/* ---------- Ticker shimmer ---------- */
+.ticker-wrap{background:linear-gradient(90deg,var(--amber),var(--gold) 30%,#ffc233 50%,var(--gold) 70%,var(--amber));background-size:200% 100%;animation:esf-ticker-shine 7s linear infinite}
+.ticker-wrap:before{background:linear-gradient(to right,var(--gold),transparent)}
+.ticker-wrap:after{background:linear-gradient(to left,var(--gold),transparent)}
+@keyframes esf-ticker-shine{0%{background-position:0% 0}100%{background-position:200% 0}}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .esf-pop{opacity:1;transform:none}
+  .ticker{animation:none}
+}
