@@ -217,10 +217,3 @@ nav.scrolled{box-shadow:0 6px 34px rgba(13,27,62,.20)}
   .ticker{animation:none}
 }
 
-/* Silverback B-Boy art is white on transparent: on a white card it vanishes.
-   Give its cell the same navy pill as the inverted logos so the art reads. */
-.logo-cell:has(> img[alt="Silverback B-Boy"]) {
-  background: linear-gradient(160deg, #0d1b3e, #070e22);
-  border-color: rgba(245,165,0,.45);
-  box-shadow: 0 10px 26px rgba(13,27,62,.35), 0 0 0 1px rgba(245,165,0,.18);
-}

@@ -105,6 +105,14 @@
     return true;
   }
 
+  /* ---------- Real Silverback logo (the file the site shipped was a fragment) ---------- */
+  function swapSilverback() {
+    var img = document.querySelector('img[alt="Silverback B-Boy"]');
+    if (!img) return false;
+    if (img.getAttribute("src") !== "/logos/silverback-real.svg") img.src = "/logos/silverback-real.svg";
+    return true;
+  }
+
   /* ---------- Scroll pop ---------- */
   function enhancePop() {
     if (reduced || !("IntersectionObserver" in window)) return;
@@ -130,6 +138,12 @@
       var tries = 0;
       var timer = setInterval(function () {
         if (enhanceGallery() || ++tries > 40) clearInterval(timer);
+      }, 250);
+    }
+    if (!swapSilverback()) {
+      var sTries = 0;
+      var sTimer = setInterval(function () {
+        if (swapSilverback() || ++sTries > 40) clearInterval(sTimer);
       }, 250);
     }
     enhancePop();
