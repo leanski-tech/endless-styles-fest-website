@@ -37,29 +37,42 @@ nav.scrolled{box-shadow:0 6px 34px rgba(13,27,62,.20)}
 .btn-ghost:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(13,27,62,.22)}
 
 /* ---------- Hero: full first screen, nothing clipped ---------- */
-.hero-left{overflow:hidden}
+.hero-left{overflow:hidden;padding:2rem 4.5rem}
 .hero-right{min-height:560px}
-.hero-logo-img{filter:drop-shadow(0 10px 24px rgba(13,27,62,.18))}
-.hero-date-block{box-shadow:0 16px 40px rgba(13,27,62,.30),0 0 0 1px rgba(245,165,0,.25),0 0 42px rgba(245,165,0,.14)}
+.hero-logo-img{max-width:300px;margin-bottom:1.4rem;filter:drop-shadow(0 10px 24px rgba(13,27,62,.18))}
+.hero-eyebrow{margin-bottom:1rem}
+.hero-date-block{margin-bottom:1.2rem;box-shadow:0 16px 40px rgba(13,27,62,.30),0 0 0 1px rgba(245,165,0,.25),0 0 42px rgba(245,165,0,.14)}
+.hero-tag{margin-bottom:1.4rem}
 .hero-badge{box-shadow:0 16px 40px rgba(7,14,34,.35),0 0 34px rgba(245,165,0,.35);z-index:3}
 .pill{box-shadow:0 8px 22px rgba(7,14,34,.30)}
-@media(max-height:840px) and (min-width:901px){
-  .hero-left{padding:2.4rem 4.5rem}
-  .hero-logo-img{max-width:330px;margin-bottom:1.5rem}
-  .hero-tag{margin-bottom:1.6rem}
-  .hero-date-block{margin-bottom:1.4rem}
+@media(max-height:820px) and (min-width:901px){
+  .hero-left{padding:1.5rem 4.5rem}
+  .hero-logo-img{max-width:260px;margin-bottom:1.2rem}
+  .hero-date-block{margin-bottom:1rem}
+  .hero-tag{margin-bottom:1.1rem}
+}
+@media(max-height:700px) and (min-width:901px){
+  .hero-left{padding:1.1rem 4.5rem}
+  .hero-logo-img{max-width:215px;margin-bottom:1rem}
+  .hero-eyebrow{margin-bottom:.8rem}
+  .hero-date-block{margin-bottom:.9rem}
+  .hero-tag{margin-bottom:1rem}
+  .hero-right{min-height:0}
 }
 @media(max-width:900px){
-  .hero{display:block;position:relative;min-height:100svh}
-  .hero-right{position:absolute;inset:0;height:auto;min-height:0;z-index:0}
+  .hero{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:calc(100svh - 64px)}
+  .hero-left{position:relative;min-height:0;justify-content:center;padding:1.5rem 1.4rem 1.6rem;background:var(--cream)}
+  .hero-logo-img{max-width:175px;margin-bottom:1rem}
+  .hero-eyebrow{margin-bottom:.9rem}
+  .hero-date-block{margin-bottom:1rem;padding:.7rem 1.1rem}
+  .hero-tag{margin-bottom:1.1rem}
+  .hero-ctas{flex-wrap:nowrap;gap:.6rem}
+  .hero-ctas .btn-primary,.hero-ctas .btn-ghost{white-space:nowrap;padding:.8rem .95rem;font-size:.58rem}
+  .hero-right{position:relative;inset:auto;height:auto;min-height:150px;z-index:auto}
   .hero-photo{position:absolute;inset:0;height:100%}
-  .hero-left{
-    position:relative;z-index:2;min-height:100svh;justify-content:flex-end;
-    padding:2.4rem 1.6rem 2.6rem;
-    background:linear-gradient(180deg,rgba(240,234,214,.86) 0%,rgba(240,234,214,.74) 46%,rgba(240,234,214,.95) 100%);
-  }
-  .hero-pills{top:1.1rem;right:1.1rem;transform:none}
-  .hero-badge{bottom:1.1rem;right:1.1rem}
+  .hero-pills{top:.9rem;right:.9rem;transform:none}
+  .hero-badge{bottom:1rem;right:1rem;padding:.6rem .9rem}
+  .hero-badge .badge-num{font-size:2.2rem}
 }
 
 /* ---------- Countdown + stats glow ---------- */
